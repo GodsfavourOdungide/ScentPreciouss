@@ -1,0 +1,635 @@
+Here is the updated HTML document with "Home" and "Sales" links added to the
+navbar and properly linked. ```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Scent & Melanin — The Fragrance Chambers | ScentPrecious</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --ink: #0e0a06;
+        --cream: #f7f0e6;
+        --bronze: #b87333;
+        --warm-white: #fdf8f2;
+        --muted: #8c7b6b;
+        --deep: #1c1410;
+        --gold-light: #e8c97a;
+        --shadow-sm: 0 20px 35px -12px rgba(0, 0, 0, 0.5);
+        --transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      }
+
+      body {
+        background: #1a1209;
+        font-family: "Jost", sans-serif;
+        color: var(--cream);
+        line-height: 1.5;
+        scroll-behavior: smooth;
+      }
+
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      /* Navigation */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        backdrop-filter: blur(18px);
+        background: rgba(14, 10, 6, 0.85);
+        border-bottom: 1px solid rgba(184, 115, 51, 0.3);
+        padding: 1.2rem 0;
+      }
+
+      .nav-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .logo {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.8rem;
+        font-weight: 400;
+        letter-spacing: 1px;
+        color: var(--gold-light);
+        text-decoration: none;
+        transition: var(--transition);
+      }
+
+      .logo:hover {
+        color: var(--bronze);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        font-size: 0.75rem;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--cream);
+        font-weight: 300;
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover {
+        color: var(--gold-light);
+      }
+
+      .home-link {
+        color: var(--gold-light);
+        font-weight: 500;
+      }
+
+      .sales-link {
+        background: var(--bronze);
+        color: var(--ink);
+        padding: 0.4rem 1rem;
+        border-radius: 30px;
+        font-weight: 500;
+      }
+
+      .sales-link:hover {
+        background: var(--gold-light);
+        color: var(--ink);
+      }
+
+      /* Hero Banner with Fragrance Brand Image */
+      .subpage-hero {
+        text-align: center;
+        padding: 3rem 0 2rem;
+        border-bottom: 1px solid rgba(184, 115, 51, 0.2);
+        margin-bottom: 2rem;
+      }
+
+      .brand-hero-image {
+        max-width: 280px;
+        margin: 0 auto 1.5rem;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .brand-hero-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: transform 0.4s ease;
+      }
+
+      .brand-hero-image:hover img {
+        transform: scale(1.02);
+      }
+
+      .subpage-hero h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 3.5rem;
+        font-weight: 300;
+        color: var(--gold-light);
+      }
+
+      .subpage-hero p {
+        color: rgba(247, 240, 230, 0.7);
+        max-width: 600px;
+        margin: 1rem auto 0;
+      }
+
+      /* Fragrance Section */
+      .fragrance-section {
+        margin: 4rem 0;
+        background: rgba(28, 20, 16, 0.4);
+        border-radius: 48px;
+        backdrop-filter: blur(2px);
+        transition: var(--transition);
+        scroll-margin-top: 90px;
+      }
+
+      .fragrance-card {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 2.5rem;
+        background: linear-gradient(
+          135deg,
+          rgba(28, 20, 16, 0.8),
+          rgba(14, 10, 6, 0.6)
+        );
+        border-radius: 48px;
+        border: 1px solid rgba(232, 201, 122, 0.2);
+        transition: var(--transition);
+      }
+
+      @media (min-width: 900px) {
+        .fragrance-card {
+          grid-template-columns: 0.9fr 1.1fr;
+          align-items: center;
+          gap: 3rem;
+          padding: 3rem;
+        }
+        .fragrance-card.reverse {
+          direction: rtl;
+        }
+        .fragrance-card.reverse .fragrance-details {
+          direction: ltr;
+        }
+      }
+
+      .fragrance-image {
+        border-radius: 32px;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        height: 420px;
+        background: linear-gradient(145deg, #2a1a0e, #0e0a06);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .fragrance-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 0.5s ease;
+      }
+
+      .fragrance-image:hover img {
+        transform: scale(1.02);
+      }
+
+      .fragrance-details {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .fragrance-index {
+        font-size: 0.8rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--bronze);
+      }
+
+      .fragrance-details h2 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2.8rem;
+        font-weight: 400;
+        color: var(--gold-light);
+        line-height: 1.2;
+      }
+
+      .notes {
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--bronze);
+        background: rgba(184, 115, 51, 0.15);
+        display: inline-block;
+        padding: 0.3rem 1rem;
+        border-radius: 40px;
+        width: fit-content;
+      }
+
+      .description {
+        font-size: 1rem;
+        line-height: 1.7;
+        color: rgba(247, 240, 230, 0.85);
+      }
+
+      .brand-tag {
+        background: var(--bronze);
+        color: var(--ink);
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+        padding: 0.4rem 1.2rem;
+        border-radius: 30px;
+        display: inline-block;
+        width: fit-content;
+        font-weight: 500;
+        text-transform: uppercase;
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 1.5rem;
+        color: var(--gold-light);
+        text-decoration: none;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+        border-bottom: 1px solid transparent;
+        transition: var(--transition);
+      }
+
+      .back-link:hover {
+        border-bottom-color: var(--bronze);
+        color: var(--bronze);
+      }
+
+      /* Sales Section Styles */
+      .sales-section {
+        background: linear-gradient(
+          135deg,
+          rgba(184, 115, 51, 0.15),
+          rgba(28, 20, 16, 0.8)
+        );
+        border-radius: 48px;
+        padding: 3rem 2rem;
+        margin: 3rem 0;
+        text-align: center;
+        border: 1px solid rgba(232, 201, 122, 0.3);
+      }
+
+      .sales-section h2 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2.5rem;
+        color: var(--gold-light);
+        margin-bottom: 1rem;
+      }
+
+      .sales-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .sales-item {
+        background: rgba(14, 10, 6, 0.6);
+        border-radius: 28px;
+        padding: 1.5rem;
+        transition: var(--transition);
+        border: 1px solid rgba(184, 115, 51, 0.2);
+      }
+
+      .sales-item:hover {
+        transform: translateY(-5px);
+        border-color: var(--bronze);
+      }
+
+      .sales-item h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.6rem;
+        color: var(--bronze);
+        margin-bottom: 0.5rem;
+      }
+
+      .sales-price {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: var(--gold-light);
+        margin: 0.5rem 0;
+      }
+
+      .sales-price small {
+        font-size: 0.9rem;
+        color: var(--muted);
+        text-decoration: line-through;
+        margin-right: 0.5rem;
+      }
+
+      .sales-btn {
+        background: var(--bronze);
+        color: var(--ink);
+        border: none;
+        padding: 0.6rem 1.5rem;
+        border-radius: 30px;
+        font-size: 0.7rem;
+        letter-spacing: 1.5px;
+        cursor: pointer;
+        transition: var(--transition);
+        margin-top: 1rem;
+        font-weight: 500;
+      }
+
+      .sales-btn:hover {
+        background: var(--gold-light);
+        transform: scale(1.02);
+      }
+
+      /* Footer */
+      .footer {
+        border-top: 1px solid rgba(184, 115, 51, 0.2);
+        padding: 2rem 0;
+        text-align: center;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+        color: var(--muted);
+        margin-top: 3rem;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 0 1.2rem;
+        }
+        .fragrance-card {
+          padding: 1.5rem;
+        }
+        .fragrance-image {
+          height: 280px;
+        }
+        .fragrance-details h2 {
+          font-size: 2rem;
+        }
+        .subpage-hero h1 {
+          font-size: 2.4rem;
+        }
+        .brand-hero-image {
+          max-width: 200px;
+        }
+        .nav-links {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="logo">ScentPrecious</a>
+        <ul class="nav-links">
+          <li><a href="index.html" class="home-link">⌂ Home</a></li>
+          <li><a href="#ramz">Ramz Gold</a></li>
+          <li><a href="#rose">Rose Malaki</a></li>
+          <li><a href="#oud">Dahn Al Oudh</a></li>
+          <li><a href="#asad">Asad</a></li>
+          <li><a href="#musk">Musk Maliki</a></li>
+          <li><a href="#sales" class="sales-link">✨ Sales</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main>
+      <div class="container">
+        <div class="subpage-hero">
+          <div class="brand-hero-image">
+            <img
+              src="https://images.pexels.com/photos/6725311/pexels-photo-6725311.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop"
+              alt="Luxury fragrance brand display - perfume bottles collection"
+              loading="lazy"
+            />
+          </div>
+          <h1>The Fragrance Chambers</h1>
+          <p>
+            Five scents that resonate deeply with melanin-rich skin — each one
+            with its own character, soul, and chemistry.
+          </p>
+        </div>
+
+        <!-- 01 RAMZ GOLD -->
+        <section id="ramz" class="fragrance-section">
+          <div class="fragrance-card">
+            <div class="fragrance-image">
+              <img
+                src="https://images.pexels.com/photos/9974786/pexels-photo-9974786.jpeg?auto=compress&cs=tinysrgb&w=800&h=900&fit=crop"
+                alt="Luxury amber gold perfume bottle - Ramz Gold"
+                loading="lazy"
+              />
+            </div>
+            <div class="fragrance-details">
+              <span class="fragrance-index">01 — The Gilded One</span>
+              <h2>Ramz Gold</h2>
+              <span class="notes">Oud · Saffron · Warm Amber</span>
+              <p class="description">
+                Rich and commanding. The saffron opens boldly on warm skin, then
+                settles into a deep amber-oud base that feels custom-blended for
+                melanin-rich chemistry. This fragrance announces presence
+                without shouting, lingering like gilded armor.
+              </p>
+              <span class="brand-tag">Lattafa</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 ROSE MALAKI -->
+        <section id="rose" class="fragrance-section">
+          <div class="fragrance-card reverse">
+            <div class="fragrance-image">
+              <img
+                src="https://images.pexels.com/photos/4946709/pexels-photo-4946709.jpeg?auto=compress&cs=tinysrgb&w=800&h=900&fit=crop"
+                alt="Elegant rose perfume bottle - Rose Malaki"
+                loading="lazy"
+              />
+            </div>
+            <div class="fragrance-details">
+              <span class="fragrance-index">02 — Velvet Petal</span>
+              <h2>Rose Malaki</h2>
+              <span class="notes">Rose · Musk · Sandalwood</span>
+              <p class="description">
+                A velvety rose that never turns powdery — it stays lush, warm,
+                and deeply floral. Dark skin holds rose notes longer, making
+                this fragrance bloom for hours. The sandalwood base adds a
+                creamy sophistication that feels like a second skin.
+              </p>
+              <span class="brand-tag">AlRehab</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 DAHN AL OUDH MUATTAR -->
+        <section id="oud" class="fragrance-section">
+          <div class="fragrance-card">
+            <div class="fragrance-image">
+              <img
+                src="https://images.pexels.com/photos/4542732/pexels-photo-4542732.jpeg?auto=compress&cs=tinysrgb&w=800&h=900&fit=crop"
+                alt="Dark rich oud perfume bottle - Dahn Al Oudh Muattar"
+                loading="lazy"
+              />
+            </div>
+            <div class="fragrance-details">
+              <span class="fragrance-index">03 — The Ancient Smoke</span>
+              <h2>Dahn Al Oudh Muattar</h2>
+              <span class="notes">Pure Oud · Smoke · Resin</span>
+              <p class="description">
+                Not for the faint-hearted. On dark skin this becomes something
+                ancient and magnetic — a primal oud with smoky incense that
+                commands every room. It melds with body heat to create an almost
+                mystical aura, impossible to ignore.
+              </p>
+              <span class="brand-tag">Ard Al Zaafaran</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 ASAD -->
+        <section id="asad" class="fragrance-section">
+          <div class="fragrance-card reverse">
+            <div class="fragrance-image">
+              <img
+                src="https://images.pexels.com/photos/9839558/pexels-photo-9839558.jpeg?auto=compress&cs=tinysrgb&w=800&h=900&fit=crop"
+                alt="Fresh citrus vetiver perfume bottle - Asad"
+                loading="lazy"
+              />
+            </div>
+            <div class="fragrance-details">
+              <span class="fragrance-index">04 — Quiet Confidence</span>
+              <h2>Asad</h2>
+              <span class="notes">Citrus · Vetiver · Vanilla Musk</span>
+              <p class="description">
+                Fresh top notes dry down into a warm skin-like musk that barely
+                leaves your skin — it becomes you. The citrus sparkle fades into
+                a creamy, earthy vetiver and vanilla blend that feels effortless
+                yet unmistakably present.
+              </p>
+              <span class="brand-tag">Lattafa</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 MUSK MALIKI -->
+        <section id="musk" class="fragrance-section">
+          <div class="fragrance-card">
+            <div class="fragrance-image">
+              <img
+                src="https://images.pexels.com/photos/6114292/pexels-photo-6114292.jpeg?auto=compress&cs=tinysrgb&w=800&h=900&fit=crop"
+                alt="Minimalist white musk perfume bottle - Musk Maliki"
+                loading="lazy"
+              />
+            </div>
+            <div class="fragrance-details">
+              <span class="fragrance-index">05 — Your Skin, Enhanced</span>
+              <h2>Musk Maliki</h2>
+              <span class="notes">White Musk · Powder · Skin</span>
+              <p class="description">
+                A soft, intimate musk that amplifies your natural skin scent
+                rather than masking it. Effortless. Irresistible. Completely
+                personal. On warm melanin skin, this becomes the definition of
+                "clean but alluring" — the scent people lean in for.
+              </p>
+              <span class="brand-tag">Afnan</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SALES SECTION -->
+        <section id="sales" class="sales-section">
+          <h2>✨ Limited Time Offer ✨</h2>
+          <p style="color: rgba(247, 240, 230, 0.7); margin-bottom: 1rem">
+            Curated fragrance collections at exclusive prices. Embrace your
+            signature scent.
+          </p>
+          <div class="sales-grid">
+            <div class="sales-item">
+              <h3>Ramz Gold</h3>
+              <div class="sales-price"><small>$89</small> $67</div>
+              <p style="font-size: 0.8rem; color: var(--muted)">Save 25%</p>
+              <button
+                class="sales-btn"
+                onclick="alert('Added Ramz Gold to cart — ScentPrecious')"
+              >
+                Shop Now →
+              </button>
+            </div>
+            <div class="sales-item">
+              <h3>Rose Malaki</h3>
+              <div class="sales-price"><small>$79</small> $59</div>
+              <p style="font-size: 0.8rem; color: var(--muted)">Save 25%</p>
+              <button
+                class="sales-btn"
+                onclick="alert('Added Rose Malaki to cart — ScentPrecious')"
+              >
+                Shop Now →
+              </button>
+            </div>
+            <div class="sales-item">
+              <h3>Discovery Set</h3>
+              <div class="sales-price"><small>$149</small> $99</div>
+              <p style="font-size: 0.8rem; color: var(--muted)">
+                All 5 fragrances
+              </p>
+              <button
+                class="sales-btn"
+                onclick="alert('Added Discovery Set to cart — ScentPrecious')"
+              >
+                Shop Now →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- back to top link -->
+        <div style="text-align: center; margin: 2rem 0 1rem">
+          <a href="#" class="back-link"
+            >⌂ Back to top — explore the collection</a
+          >
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>
+          © 2025 ScentPrecious — The Dark Skin Perfume Edit. Each fragrance
+          tells a story written by your melanin.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+```

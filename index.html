@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Scent & Melanin — ScentPrecious | The Fragrance Guide</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --ink: #0e0a06;
+        --cream: #f7f0e6;
+        --bronze: #b87333;
+        --warm-white: #fdf8f2;
+        --muted: #8c7b6b;
+        --deep: #1c1410;
+        --gold-light: #e8c97a;
+        --shadow-sm: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
+        --shadow-glow: 0 0 30px rgba(184, 115, 51, 0.3);
+        --transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      }
+
+      body {
+        background: #1a1209;
+        font-family: "Jost", sans-serif;
+        color: var(--cream);
+        line-height: 1.5;
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+        cursor: none;
+      }
+
+      /* Custom Cursor */
+      .custom-cursor {
+        width: 30px;
+        height: 30px;
+        border: 2px solid var(--gold-light);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        transition:
+          transform 0.15s ease,
+          width 0.2s,
+          height 0.2s,
+          background 0.2s;
+        transform: translate(-50%, -50%);
+        backdrop-filter: invert(0.15);
+        mix-blend-mode: difference;
+      }
+
+      .custom-cursor.hover {
+        width: 50px;
+        height: 50px;
+        background: rgba(184, 115, 51, 0.25);
+        border-color: var(--bronze);
+        backdrop-filter: blur(2px);
+      }
+
+      /* Scroll Progress Bar */
+      .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0%;
+        height: 3px;
+        background: linear-gradient(90deg, var(--bronze), var(--gold-light));
+        z-index: 1000;
+        transition: width 0.08s linear;
+      }
+
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 1.8rem;
+      }
+
+      /* Navigation */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        backdrop-filter: blur(18px);
+        background: rgba(14, 10, 6, 0.8);
+        border-bottom: 1px solid rgba(184, 115, 51, 0.3);
+        padding: 1.2rem 0;
+        transition:
+          padding 0.3s ease,
+          background 0.3s ease;
+      }
+
+      .navbar.scrolled {
+        padding: 0.8rem 0;
+        background: rgba(14, 10, 6, 0.95);
+      }
+
+      .nav-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .logo {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.8rem;
+        font-weight: 400;
+        letter-spacing: 1px;
+        color: var(--gold-light);
+        text-decoration: none;
+        transition: var(--transition);
+      }
+
+      .logo:hover {
+        color: var(--bronze);
+        text-shadow: 0 0 15px rgba(184, 115, 51, 0.5);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        font-size: 0.75rem;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--cream);
+        font-weight: 300;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: var(--gold-light);
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .nav-links a:hover {
+        color: var(--gold-light);
+      }
+
+      /* Hero Section */
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        align-items: center;
+        padding: 4rem 0 4rem;
+      }
+
+      @media (min-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr 1fr;
+          min-height: 85vh;
+          gap: 3rem;
+        }
+      }
+
+      .hero-content {
+        order: 2;
+        opacity: 0;
+        transform: translateX(-40px);
+        animation: fadeInLeft 0.8s ease forwards;
+      }
+
+      @keyframes fadeInLeft {
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @media (min-width: 900px) {
+        .hero-content {
+          order: 1;
+        }
+      }
+
+      .hero-eyebrow {
+        font-size: 0.75rem;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: var(--bronze);
+        margin-bottom: 1.5rem;
+        font-weight: 300;
+      }
+
+      .hero-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(3rem, 7vw, 5.5rem);
+        font-weight: 300;
+        line-height: 1.05;
+        color: var(--warm-white);
+      }
+
+      .hero-title em {
+        font-style: italic;
+        color: var(--gold-light);
+        text-shadow: 0 0 20px rgba(232, 201, 122, 0.3);
+        display: inline-block;
+        animation: gentlePulse 3s ease-in-out infinite;
+      }
+
+      @keyframes gentlePulse {
+        0%,
+        100% {
+          text-shadow: 0 0 0px rgba(232, 201, 122, 0.3);
+        }
+        50% {
+          text-shadow: 0 0 15px rgba(232, 201, 122, 0.6);
+        }
+      }
+
+      .hero-divider {
+        width: 65px;
+        height: 2px;
+        background: var(--bronze);
+        margin: 1.8rem 0 1.5rem;
+        animation: pulseWidth 3s ease-in-out infinite;
+      }
+
+      @keyframes pulseWidth {
+        0%,
+        100% {
+          width: 65px;
+          opacity: 1;
+        }
+        50% {
+          width: 100px;
+          opacity: 0.7;
+        }
+      }
+
+      .hero-subtitle {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 1.2rem;
+        color: rgba(247, 240, 230, 0.7);
+        max-width: 90%;
+        margin-bottom: 2rem;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        background: rgba(184, 115, 51, 0.12);
+        backdrop-filter: blur(4px);
+        padding: 0.7rem 1.5rem;
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+        border-left: 2px solid var(--bronze);
+        transition: var(--transition);
+      }
+
+      .hero-badge:hover {
+        border-left-width: 6px;
+        background: rgba(184, 115, 51, 0.2);
+      }
+
+      .hero-visual {
+        position: relative;
+        border-radius: 28px;
+        overflow: hidden;
+        min-height: 420px;
+        background: radial-gradient(
+          ellipse at 30% 30%,
+          rgba(184, 115, 51, 0.2),
+          #0e0a06
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-sm);
+        opacity: 0;
+        transform: scale(0.95);
+        animation: fadeInScale 0.8s ease 0.2s forwards;
+      }
+
+      @keyframes fadeInScale {
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .hero-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.9;
+        transition: transform 0.6s ease;
+      }
+
+      .hero-visual:hover .hero-img {
+        transform: scale(1.02);
+      }
+
+      /* Science Section - Scroll Reveal */
+      .science-section {
+        background: var(--warm-white);
+        color: var(--ink);
+        padding: 5rem 0;
+        margin: 2.5rem 0;
+        border-radius: 40px;
+        box-shadow: var(--shadow-sm);
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.8s ease;
+      }
+
+      .science-section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .science-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      @media (min-width: 768px) {
+        .science-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .science-text h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2.6rem;
+        font-weight: 300;
+        margin-bottom: 1.2rem;
+        color: var(--deep);
+      }
+
+      .science-text h3 em {
+        color: var(--bronze);
+        font-style: italic;
+      }
+
+      .science-text p {
+        color: #4a3728;
+        line-height: 1.8;
+        margin: 1.5rem 0;
+        font-size: 1rem;
+      }
+
+      .pull-quote {
+        border-left: 4px solid var(--bronze);
+        background: rgba(184, 115, 51, 0.05);
+        padding: 1.4rem 2rem;
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 1.3rem;
+        color: var(--deep);
+        transition: all 0.3s ease;
+      }
+
+      .pull-quote:hover {
+        border-left-width: 8px;
+        background: rgba(184, 115, 51, 0.1);
+        transform: translateX(8px);
+      }
+
+      .fact-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+
+      .fact-item {
+        background: #fdf8f2;
+        border: 1px solid rgba(184, 115, 51, 0.2);
+        padding: 1.3rem 1.6rem;
+        transition: var(--transition);
+        border-radius: 16px;
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+
+      .fact-item.animate-item {
+        animation: slideInRight 0.5s ease forwards;
+      }
+
+      @keyframes slideInRight {
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .fact-item:hover {
+        transform: translateX(8px);
+        border-left: 3px solid var(--bronze);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      .fact-number {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2rem;
+        font-weight: 400;
+        color: var(--bronze);
+        margin-bottom: 0.2rem;
+      }
+
+      .fact-title {
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.5rem;
+      }
+
+      .fact-desc {
+        font-size: 0.85rem;
+        line-height: 1.65;
+        color: #4a3728;
+      }
+
+      .apply-card {
+        background: var(--deep);
+        padding: 2rem;
+        border-radius: 28px;
+        margin-top: 2rem;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .apply-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(184, 115, 51, 0.08),
+          transparent
+        );
+        opacity: 0;
+        transition: opacity 0.5s;
+      }
+
+      .apply-card:hover::before {
+        opacity: 1;
+      }
+
+      .apply-card h4 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.8rem;
+        color: var(--gold-light);
+        margin-bottom: 1rem;
+      }
+
+      .apply-card p {
+        color: rgba(247, 240, 230, 0.85);
+        line-height: 1.7;
+      }
+
+      /* Fragrance Edit Section */
+      .guide-section {
+        padding: 5rem 0 6rem;
+      }
+
+      .section-marker {
+        display: inline-block;
+        font-size: 0.7rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--bronze);
+        margin-bottom: 1rem;
+      }
+
+      .guide-header {
+        margin-bottom: 3.5rem;
+      }
+
+      .guide-header h2 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2rem, 5vw, 3.6rem);
+        font-weight: 300;
+      }
+
+      .guide-header h2 em {
+        color: var(--gold-light);
+        font-style: italic;
+      }
+
+      .guide-intro {
+        font-size: 1rem;
+        line-height: 1.7;
+        color: rgba(247, 240, 230, 0.7);
+        max-width: 600px;
+        margin-top: 0.8rem;
+      }
+
+      .scent-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1.8rem;
+      }
+
+      .scent-card {
+        display: grid;
+        grid-template-columns: 100px 1fr auto;
+        gap: 1.8rem;
+        align-items: center;
+        padding: 1.5rem 2rem;
+        background: rgba(28, 20, 16, 0.7);
+        backdrop-filter: blur(8px);
+        border-radius: 32px;
+        transition: var(--transition);
+        border: 1px solid rgba(232, 201, 122, 0.15);
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      .scent-card.reveal-card {
+        animation: fadeInUp 0.6s ease forwards;
+      }
+
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 780px) {
+        .scent-card {
+          grid-template-columns: 1fr;
+          text-align: center;
+          gap: 1rem;
+          padding: 1.8rem;
+        }
+        .scent-img {
+          margin: 0 auto;
+        }
+        .scent-brand {
+          align-self: center;
+        }
+      }
+
+      .scent-card:hover {
+        background: rgba(28, 20, 16, 0.9);
+        border-color: rgba(184, 115, 51, 0.6);
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .scent-img {
+        width: 85px;
+        height: 85px;
+        border-radius: 50%;
+        overflow: hidden;
+        background: linear-gradient(145deg, #2a1a0e, #0e0a06);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        transition: var(--transition);
+      }
+
+      .scent-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .scent-info h4 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.7rem;
+        font-weight: 500;
+        color: var(--gold-light);
+        letter-spacing: -0.3px;
+      }
+
+      .scent-notes {
+        font-size: 0.7rem;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--bronze);
+        margin: 0.4rem 0 0.3rem;
+      }
+
+      .scent-desc {
+        font-size: 0.85rem;
+        color: rgba(247, 240, 230, 0.75);
+        line-height: 1.6;
+        max-width: 480px;
+      }
+
+      .scent-brand {
+        background: var(--bronze);
+        color: var(--ink);
+        font-size: 0.7rem;
+        letter-spacing: 1.5px;
+        padding: 0.35rem 1rem;
+        border-radius: 30px;
+        font-weight: 600;
+        text-transform: uppercase;
+        white-space: nowrap;
+        transition: var(--transition);
+      }
+
+      .scent-brand:hover {
+        background: var(--gold-light);
+        transform: scale(1.05);
+      }
+
+      /* closing section */
+      .closing-section {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: radial-gradient(
+          circle at 20% 30%,
+          rgba(184, 115, 51, 0.1),
+          transparent
+        );
+        border-radius: 60px;
+        margin: 2rem 0 3rem;
+        opacity: 0;
+        transform: scale(0.95);
+        transition: all 0.8s ease;
+      }
+
+      .closing-section.visible {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .closing-quote {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 1.6rem;
+        max-width: 700px;
+        margin: 0 auto 2rem;
+        color: var(--gold-light);
+      }
+
+      .footer {
+        border-top: 1px solid rgba(184, 115, 51, 0.2);
+        padding: 2rem 0;
+        text-align: center;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+        color: var(--muted);
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 0 1.2rem;
+        }
+        .nav-inner {
+          flex-direction: column;
+        }
+        .scent-brand {
+          white-space: normal;
+          display: inline-block;
+          width: fit-content;
+        }
+        .custom-cursor {
+          display: none;
+        }
+        body {
+          cursor: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress"></div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <a href="#" class="logo">ScentPrecious</a>
+        <ul class="nav-links">
+          <li><a href="index.html">⌂ Home</a></li>
+          <li><a href="#science">The Science</a></li>
+          <li><a href="#fragrances">The Edit</a></li>
+          <li><a href="#ritual">Ritual</a></li>
+          <li>
+            <a
+              href="perfume.html"
+              style="
+                background: var(--bronze);
+                color: var(--ink);
+                padding: 0.4rem 1rem;
+                border-radius: 30px;
+                font-weight: 500;
+              "
+              >✨ Sales</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Hero Section -->
+      <div class="container hero">
+        <div class="hero-content">
+          <p class="hero-eyebrow">A Fragrance Guide for Melanin-Rich Skin</p>
+          <h1 class="hero-title">Scent &amp;<br /><em>Melanin</em></h1>
+          <div class="hero-divider"></div>
+          <p class="hero-subtitle">
+            Why your skin changes every perfume — and how to wear it like it was
+            made for you.
+          </p>
+          <span class="hero-badge">By ScentPrecious · Vol. I</span>
+        </div>
+        <div class="hero-visual" data-parallax="true">
+          <img
+            class="hero-img"
+            src="https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg?auto=compress&cs=tinysrgb&w=1200"
+            alt="Luxury perfume bottle on marble"
+            style="object-fit: cover; width: 100%; height: 100%"
+          />
+        </div>
+      </div>
+
+      <!-- Science Section -->
+      <div class="container" id="science">
+        <div class="science-section">
+          <div class="science-grid">
+            <div class="science-text">
+              <h3>Your skin <em>transforms</em><br />every fragrance.</h3>
+              <p>
+                Most perfume advice was written for one skin type. But dark,
+                melanin-rich skin is warmer, often more moisturised, and reacts
+                with fragrance notes in ways that lighter skin simply does not.
+                This is not a limitation — it is your superpower.
+              </p>
+              <div class="pull-quote">
+                <p>
+                  “Dark skin amplifies base notes. What smells faint on someone
+                  else becomes deep, rich, and magnetic on you.”
+                </p>
+              </div>
+              <div class="apply-card">
+                <h4>Where to Apply for Maximum Effect</h4>
+                <p>
+                  Inner wrists, the base of the throat, behind the knees, inside
+                  the elbows. These pulse points emit heat continuously — they
+                  become your diffuser. For lasting wear, apply to moisturised
+                  skin or over an unscented body oil. Dry skin eats fragrance;
+                  hydrated skin holds it.
+                </p>
+              </div>
+            </div>
+            <div class="fact-cards">
+              <div class="fact-item">
+                <div class="fact-number">2×</div>
+                <div class="fact-title">Projection Power</div>
+                <div class="fact-desc">
+                  Warm skin radiates heat, which lifts fragrance molecules into
+                  the air. Your scent travels further and lingers longer.
+                </div>
+              </div>
+              <div class="fact-item">
+                <div class="fact-number">Oud</div>
+                <div class="fact-title">Your Secret Weapon</div>
+                <div class="fact-desc">
+                  Oud, musk, and amber notes fuse with melanin-rich skin
+                  chemistry to create something entirely your own — impossible
+                  to replicate.
+                </div>
+              </div>
+              <div class="fact-item">
+                <div class="fact-number">pH</div>
+                <div class="fact-title">The Chemistry Factor</div>
+                <div class="fact-desc">
+                  Your skin's natural pH interacts with top notes faster,
+                  meaning the heart and base of a perfume reveal sooner and more
+                  boldly.
+                </div>
+              </div>
+              <div class="fact-item">
+                <div class="fact-number">Less</div>
+                <div class="fact-title">Is Always More</div>
+                <div class="fact-desc">
+                  You need fewer sprays than most. One or two on warm pulse
+                  points is enough. Over-applying is the only mistake to avoid.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fragrance Edit Section -->
+      <div class="container" id="fragrances">
+        <div class="guide-section">
+          <div class="guide-header">
+            <span class="section-marker">Your Personal Fragrance Edit</span>
+            <h2>Five scents that <em>sing</em><br />on dark skin.</h2>
+            <p class="guide-intro">
+              These are not just popular perfumes — they are specifically chosen
+              for how their notes interact with warm, melanin-rich skin. Each
+              one deepens beautifully with your body heat.
+            </p>
+          </div>
+          <div class="scent-grid">
+            <div class="scent-card">
+              <div class="scent-img">
+                <img
+                  src="https://images.pexels.com/photos/9974786/pexels-photo-9974786.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop"
+                  alt="Luxury amber perfume bottle"
+                  loading="lazy"
+                />
+              </div>
+              <div class="scent-info">
+                <h4>Ramz Gold</h4>
+                <div class="scent-notes">Oud · Saffron · Warm Amber</div>
+                <div class="scent-desc">
+                  Rich and commanding. The saffron opens boldly on warm skin,
+                  then settles into a deep amber-oud base that feels
+                  custom-blended.
+                </div>
+              </div>
+              <span class="scent-brand">Lattafa</span>
+            </div>
+            <div class="scent-card">
+              <div class="scent-img">
+                <img
+                  src="https://images.pexels.com/photos/3997358/pexels-photo-3997358.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop"
+                  alt="Rose perfume bottle"
+                  loading="lazy"
+                />
+              </div>
+              <div class="scent-info">
+                <h4>Rose Malaki</h4>
+                <div class="scent-notes">Rose · Musk · Sandalwood</div>
+                <div class="scent-desc">
+                  A velvety rose that does not go powdery — it stays lush and
+                  warm. Dark skin keeps the rose alive longer.
+                </div>
+              </div>
+              <span class="scent-brand">AlRehab</span>
+            </div>
+            <div class="scent-card">
+              <div class="scent-img">
+                <img
+                  src="https://images.pexels.com/photos/2362750/pexels-photo-2362750.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop"
+                  alt="Dark resinous oud perfume"
+                  loading="lazy"
+                />
+              </div>
+              <div class="scent-info">
+                <h4>Dahn Al Oudh Muattar</h4>
+                <div class="scent-notes">Pure Oud · Smoke · Resin</div>
+                <div class="scent-desc">
+                  Not for the faint-hearted. On dark skin this becomes something
+                  ancient and magnetic — a second skin that commands every room.
+                </div>
+              </div>
+              <span class="scent-brand">Ard Al Zaafaran</span>
+            </div>
+            <div class="scent-card">
+              <div class="scent-img">
+                <img
+                  src="https://images.pexels.com/photos/9839558/pexels-photo-9839558.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop"
+                  alt="Fresh citrus vetiver perfume"
+                  loading="lazy"
+                />
+              </div>
+              <div class="scent-info">
+                <h4>Asad</h4>
+                <div class="scent-notes">Citrus · Vetiver · Vanilla Musk</div>
+                <div class="scent-desc">
+                  The quiet confidence scent. Fresh top notes dry down into a
+                  warm skin-like musk that barely leaves your skin — it becomes
+                  you.
+                </div>
+              </div>
+              <span class="scent-brand">Lattafa</span>
+            </div>
+            <div class="scent-card">
+              <div class="scent-img">
+                <img
+                  src="https://images.pexels.com/photos/6114292/pexels-photo-6114292.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop"
+                  alt="White musk minimalist perfume"
+                  loading="lazy"
+                />
+              </div>
+              <div class="scent-info">
+                <h4>Musk Maliki</h4>
+                <div class="scent-notes">White Musk · Powder · Skin</div>
+                <div class="scent-desc">
+                  A soft, intimate musk that amplifies your natural skin scent
+                  rather than masking it. Effortless. Irresistible. Completely
+                  personal.
+                </div>
+              </div>
+              <span class="scent-brand">Afnan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Closing Ritual Section -->
+      <div class="container" id="ritual">
+        <div class="closing-section">
+          <div class="closing-quote">
+            “Your melanin is not a variable to work around. It is the ingredient
+            that makes every perfume yours and yours alone.”
+          </div>
+          <div style="margin-top: 2rem">
+            <div
+              style="
+                font-family: &quot;Cormorant Garamond&quot;, serif;
+                font-size: 2rem;
+                color: var(--bronze);
+              "
+            >
+              ScentPrecious
+            </div>
+            <span
+              style="
+                font-size: 0.7rem;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+                color: var(--gold-light);
+              "
+              >Fragrance · Identity · Ritual</span
+            >
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>
+          © 2025 ScentPrecious — The Dark Skin Perfume Edit. Embrace your
+          chemistry.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Custom Cursor
+      const cursor = document.querySelector(".custom-cursor");
+      const hoverElements = document.querySelectorAll(
+        "a, .scent-card, .fact-item, .pull-quote, .apply-card, .hero-badge, .scent-brand, .logo",
+      );
+      if (cursor) {
+        document.addEventListener("mousemove", (e) => {
+          cursor.style.left = e.clientX + "px";
+          cursor.style.top = e.clientY + "px";
+        });
+        hoverElements.forEach((el) => {
+          el.addEventListener("mouseenter", () =>
+            cursor.classList.add("hover"),
+          );
+          el.addEventListener("mouseleave", () =>
+            cursor.classList.remove("hover"),
+          );
+        });
+      }
+
+      // Scroll Progress Bar
+      window.addEventListener("scroll", () => {
+        const winScroll = document.documentElement.scrollTop;
+        const height =
+          document.documentElement.scrollHeight -
+          document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        document.querySelector(".scroll-progress").style.width = scrolled + "%";
+      });
+
+      // Navbar Shrink
+      const navbar = document.querySelector(".navbar");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) navbar.classList.add("scrolled");
+        else navbar.classList.remove("scrolled");
+      });
+
+      // Scroll Reveal for Science Section
+      const scienceSection = document.querySelector(".science-section");
+      const factItems = document.querySelectorAll(".fact-item");
+      const closingSection = document.querySelector(".closing-section");
+      const scentCards = document.querySelectorAll(".scent-card");
+
+      const observerOptions = {
+        threshold: 0.2,
+        rootMargin: "0px 0px -50px 0px",
+      };
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            if (entry.target === scienceSection) {
+              factItems.forEach((item, index) =>
+                setTimeout(
+                  () => item.classList.add("animate-item"),
+                  index * 120,
+                ),
+              );
+            }
+          }
+        });
+      }, observerOptions);
+      if (scienceSection) revealObserver.observe(scienceSection);
+      if (closingSection) revealObserver.observe(closingSection);
+
+      // Reveal scent cards on scroll
+      const cardObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("reveal-card");
+          });
+        },
+        { threshold: 0.1 },
+      );
+      scentCards.forEach((card) => cardObserver.observe(card));
+
+      // Parallax effect on hero image
+      const heroVisual = document.querySelector("[data-parallax]");
+      if (heroVisual) {
+        window.addEventListener("scroll", () => {
+          const scrolled = window.scrollY;
+          heroVisual.style.transform = `translateY(${scrolled * 0.05}px)`;
+        });
+      }
+
+      // Ripple effect on interactive elements
+      const ripples = document.querySelectorAll(".scent-brand, .hero-badge");
+      ripples.forEach((btn) => {
+        btn.addEventListener("click", function (e) {
+          const ripple = document.createElement("span");
+          ripple.style.position = "absolute";
+          ripple.style.borderRadius = "50%";
+          ripple.style.background = "rgba(255,255,255,0.5)";
+          ripple.style.pointerEvents = "none";
+          ripple.style.animation = "rippleAnim 0.6s ease-out";
+          const rect = this.getBoundingClientRect();
+          const size = Math.max(rect.width, rect.height);
+          ripple.style.width = ripple.style.height = size + "px";
+          ripple.style.left = e.clientX - rect.left - size / 2 + "px";
+          ripple.style.top = e.clientY - rect.top - size / 2 + "px";
+          this.style.position = "relative";
+          this.style.overflow = "hidden";
+          this.appendChild(ripple);
+          setTimeout(() => ripple.remove(), 600);
+        });
+      });
+      const style = document.createElement("style");
+      style.textContent = `@keyframes rippleAnim { 0% { transform: scale(0); opacity: 0.7; } 100% { transform: scale(2); opacity: 0; } }`;
+      document.head.appendChild(style);
+
+      // Floating animation for hero badge
+      const heroBadge = document.querySelector(".hero-badge");
+      if (heroBadge)
+        heroBadge.style.animation = "float 4s ease-in-out infinite";
+      const floatStyle = document.createElement("style");
+      floatStyle.textContent = `@keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }`;
+      document.head.appendChild(floatStyle);
+
+      console.log("✨ ScentPrecious — JavaScript effects activated");
+    </script>
+  </body>
+</html>
